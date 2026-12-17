@@ -1,0 +1,222 @@
+﻿<!-- AdminSidebarComponent START -->
+<aside class="admin-sidebar offcanvas-lg offcanvas-start" id="adminSidebar" tabindex="-1" aria-label="Yönetim paneli navigasyonu">
+
+    <div class="sidebar__brand">
+        <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 14 16" fill="#fff">
+                <path d="M1 1.6v12.8c0 .9 1 1.5 1.8 1L13 9c.7-.5.7-1.5 0-2L2.8.6C2 .1 1 .7 1 1.6Z" />
+            </svg>
+        </span>
+
+        <a class="sidebar__brand-text" href="admin-dashboard.html" aria-label="CineVerse yönetim paneli">
+            <span class="sidebar__brand-name">Cine<span>Verse</span></span>
+            <span class="sidebar__brand-label">Yönetim Paneli</span>
+        </a>
+
+        <button class="icon-btn icon-btn--sm sidebar__collapse" type="button" id="sidebarCollapseBtn" aria-label="Menüyü daralt" aria-controls="adminSidebar" aria-expanded="true">
+            <i class="bi bi-chevron-double-left"></i>
+        </button>
+
+        <button class="icon-btn icon-btn--sm d-lg-none ms-auto" type="button" data-bs-dismiss="offcanvas" data-bs-target="#adminSidebar" aria-label="Menüyü kapat">
+            <i class="bi bi-x-lg"></i>
+        </button>
+    </div>
+
+    <nav class="sidebar__nav" id="sidebarNav" aria-label="Yönetim bölümleri">
+
+        <!-- Genel Bakış -->
+        <div class="nav-group">
+            <span class="nav-group__label">Genel Bakış</span>
+            <ul>
+                <li>
+                    <a class="side-link" href="admin-dashboard.html" data-nav-item="Kontrol Paneli">
+                        <i class="bi bi-speedometer2"></i>
+                        <span class="side-link__label">Kontrol Paneli</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="side-link" href="admin-analytics.html" data-nav-item="İstatistikler">
+                        <i class="bi bi-graph-up-arrow"></i>
+                        <span class="side-link__label">İstatistikler</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- İçerik Yönetimi -->
+        <div class="nav-group">
+            <span class="nav-group__label">İçerik Yönetimi</span>
+            <ul>
+                <li>
+                    <a class="side-link" href="admin-movies.html" data-nav-item="Filmler">
+                        <i class="bi bi-film"></i>
+                        <span class="side-link__label">Filmler</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="side-link" href="admin-series.html" data-nav-item="Diziler">
+                        <i class="bi bi-tv"></i>
+                        <span class="side-link__label">Diziler</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="side-link" href="admin-episodes.html" data-nav-item="Sezonlar ve Bölümler">
+                        <i class="bi bi-collection-play"></i>
+                        <span class="side-link__label">Sezonlar ve Bölümler</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="side-link is-active" href="admin-genres.html" aria-current="page" data-nav-item="Kategoriler">
+                        <i class="bi bi-tags"></i>
+                        <span class="side-link__label">Kategoriler</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="side-link" href="admin-actors.html" data-nav-item="Oyuncular">
+                        <i class="bi bi-person-video2"></i>
+                        <span class="side-link__label">Oyuncular</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="side-link" href="admin-directors.html" data-nav-item="Yönetmenler">
+                        <i class="bi bi-camera-reels"></i>
+                        <span class="side-link__label">Yönetmenler</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="side-link" href="admin-awards.html" data-nav-item="Ödüller">
+                        <i class="bi bi-trophy"></i>
+                        <span class="side-link__label">Ödüller</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="side-link" href="admin-media.html" data-nav-item="Medya Kütüphanesi">
+                        <i class="bi bi-images"></i>
+                        <span class="side-link__label">Medya Kütüphanesi</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Kullanıcı ve Topluluk Yönetimi -->
+        <div class="nav-group">
+            <span class="nav-group__label">Topluluk Yönetimi</span>
+            <ul>
+                <li>
+                    <a class="side-link" href="admin-users.html" data-nav-item="Kullanıcılar">
+                        <i class="bi bi-people"></i>
+                        <span class="side-link__label">Kullanıcılar</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="side-link" href="admin-reviews.html" data-nav-item="Yorumlar">
+                        <i class="bi bi-chat-square-quote"></i>
+                        <span class="side-link__label">Yorumlar</span>
+                        <span class="side-link__badge" aria-label="Onay bekleyen 12 yorum">12</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="side-link" href="admin-watch-history.html" data-nav-item="İzleme Geçmişi">
+                        <i class="bi bi-clock-history"></i>
+                        <span class="side-link__label">İzleme Geçmişi</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="side-link" href="admin-favorites.html" data-nav-item="Favoriler">
+                        <i class="bi bi-heart"></i>
+                        <span class="side-link__label">Favoriler</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Platform Yönetimi -->
+        <div class="nav-group">
+            <span class="nav-group__label">Platform Yönetimi</span>
+            <ul>
+                <li>
+                    <a class="side-link" href="admin-hero-sliders.html" data-nav-item="Vitrin Alanı">
+                        <i class="bi bi-window-stack"></i>
+                        <span class="side-link__label">Vitrin Alanı</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="side-link" href="admin-featured.html" data-nav-item="Öne Çıkan İçerikler">
+                        <i class="bi bi-star"></i>
+                        <span class="side-link__label">Öne Çıkan İçerikler</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="side-link" href="admin-notifications.html" data-nav-item="Bildirimler">
+                        <i class="bi bi-bell"></i>
+                        <span class="side-link__label">Bildirimler</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="side-link" href="admin-settings.html" data-nav-item="Ayarlar">
+                        <i class="bi bi-gear"></i>
+                        <span class="side-link__label">Ayarlar</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Sistem -->
+        <div class="nav-group">
+            <span class="nav-group__label">Sistem</span>
+            <ul>
+                <li>
+                    <a class="side-link" href="index.html" target="_blank" rel="noopener" data-nav-item="Siteye Git">
+                        <i class="bi bi-box-arrow-up-right"></i>
+                        <span class="side-link__label">Siteye Git</span>
+                        <i class="bi bi-arrow-up-right side-link__external" aria-hidden="true"></i>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="side-link" href="admin-help.html" data-nav-item="Yardım ve Destek">
+                        <i class="bi bi-life-preserver"></i>
+                        <span class="side-link__label">Yardım ve Destek</span>
+                    </a>
+                </li>
+
+                <li>
+                    <button class="side-link side-link--danger" type="button" data-action="sign-out" data-nav-item="Çıkış Yap">
+                        <i class="bi bi-box-arrow-right"></i>
+                        <span class="side-link__label">Çıkış Yap</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+    </nav>
+
+    <!-- Yönetici Profil Alanı -->
+    <div class="sidebar__profile" data-nav-item="Murat Yücedağ · Sistem Yöneticisi">
+        <span class="avatar" aria-hidden="true">MY</span>
+
+        <span class="sidebar__profile-text">
+            <span class="sidebar__profile-name">Murat Yücedağ</span>
+            <span class="sidebar__profile-role">Sistem Yöneticisi</span>
+        </span>
+
+        <span class="status-dot" title="Çevrimiçi"></span>
+    </div>
+
+</aside>
+<!-- AdminSidebarComponent END -->
+

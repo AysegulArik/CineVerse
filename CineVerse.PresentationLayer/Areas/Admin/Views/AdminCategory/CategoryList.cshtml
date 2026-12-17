@@ -1,0 +1,223 @@
+﻿
+@{
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+<main class="admin-content" id="adminContent" tabindex="-1">
+
+    <!-- AdminPageHeaderComponent START -->
+    <section class="page-header" aria-labelledby="pageTitle">
+        <div>
+            <span class="page-header__eyebrow"><i class="bi bi-tags-fill"></i>Content Management</span>
+            <h1 id="pageTitle">Genre Management</h1>
+            <p>Organize your movie and TV series catalog with genres.</p>
+        </div>
+        <div class="page-header__actions">
+            <button class="ad-btn" type="button" id="exportCsvBtn"><i class="bi bi-download"></i>Export CSV</button>
+            <button class="ad-btn ad-btn--primary" type="button" id="addGenreBtn" data-bs-toggle="modal" data-bs-target="#createGenreModal"><i class="bi bi-plus-lg"></i>Add New Genre</button>
+        </div>
+    </section>
+    <!-- AdminPageHeaderComponent END -->
+    <!-- GenreStatisticsComponent START -->
+    <section class="stats-grid" id="genreStatistics" aria-label="Genre statistics">
+        <article class="ad-card stat-card" data-stat-card="total">
+            <span class="stat-card__icon tone-accent"><i class="bi bi-layers"></i></span>
+            <div class="stat-card__body"><span class="stat-card__label">Total Genres</span><div class="stat-card__value"><span data-stat="total">0</span></div></div>
+            <div class="stat-card__meter"><span data-stat-meter="total" style="background: var(--ad-accent)"></span></div>
+        </article>
+        <article class="ad-card stat-card" data-stat-card="active">
+            <span class="stat-card__icon tone-success"><i class="bi bi-check-circle"></i></span>
+            <div class="stat-card__body"><span class="stat-card__label">Active Genres</span><div class="stat-card__value"><span data-stat="active">0</span><small data-stat="activeShare"></small></div></div>
+            <div class="stat-card__meter"><span data-stat-meter="active" style="background: var(--ad-success)"></span></div>
+        </article>
+        <article class="ad-card stat-card" data-stat-card="inactive">
+            <span class="stat-card__icon tone-warning"><i class="bi bi-pause-circle"></i></span>
+            <div class="stat-card__body"><span class="stat-card__label">Inactive Genres</span><div class="stat-card__value"><span data-stat="inactive">0</span><small>hidden from website</small></div></div>
+            <div class="stat-card__meter"><span data-stat-meter="inactive" style="background: var(--ad-warning)"></span></div>
+        </article>
+        <article class="ad-card stat-card" data-stat-card="popular">
+            <span class="stat-card__icon tone-info"><i class="bi bi-graph-up-arrow"></i></span>
+            <div class="stat-card__body"><span class="stat-card__label">Most Popular Genre</span><div class="stat-card__value stat-card__value--text"><span data-stat="popular">–</span><small data-stat="popularCount"></small></div></div>
+            <div class="stat-card__meter"><span data-stat-meter="popular" style="background: var(--ad-info)"></span></div>
+        </article>
+    </section>
+    <!-- GenreStatisticsComponent END -->
+
+    <section class="ad-card table-card" id="genreTableCard" aria-labelledby="tableTitle">
+        <div class="table-card__head">
+            <div>
+                <h2 class="table-card__title" id="tableTitle">All Genres</h2>
+                <p class="table-card__subtitle">Manage, organize, and update content genres. <span class="text-secondary">Movie counts are demonstration data.</span></p>
+            </div>
+            <div class="selection-chip" id="selectionChip" hidden aria-live="polite">
+                <span><span id="selectedCount">0</span> selected</span>
+                <button type="button" id="clearSelectionBtn" aria-label="Clear selection" data-bs-tooltip="tooltip" data-bs-title="Clear selection"><i class="bi bi-x-lg"></i></button>
+            </div>
+        </div>
+
+        <!-- GenreTableToolbarComponent START -->
+        <form class="table-toolbar" id="genreFilterForm" role="search" aria-label="Filter genres" novalidate>
+            <div class="toolbar-search">
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <label class="visually-hidden" for="genreSearch">Search genres by title, ID or icon class</label>
+                <input class="ad-input" type="search" id="genreSearch" name="search" placeholder="Search by title, ID or icon…" autocomplete="off">
+                <button class="toolbar-search__clear" type="button" id="genreSearchClear" aria-label="Clear search" hidden><i class="bi bi-x"></i></button>
+            </div>
+            <div class="toolbar-field">
+                <label for="statusFilter">Status</label>
+                <select class="ad-select" id="statusFilter" name="status">
+                    <option value="all">All Statuses</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                </select>
+            </div>
+            <div class="toolbar-field">
+                <label for="pageSizeSelect">Show</label>
+                <select class="ad-select ad-select--sm" id="pageSizeSelect" name="pageSize">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="15">15</option>
+                    <option value="25">25</option>
+                </select>
+            </div>
+            <span class="toolbar-spacer"></span>
+            <button class="ad-btn" type="button" id="refreshBtn" aria-label="Refresh genres" data-bs-tooltip="tooltip" data-bs-title="Reload from storage"><i class="bi bi-arrow-clockwise"></i><span class="d-none d-xl-inline">Refresh</span></button>
+            <div class="dropdown">
+                <button class="ad-btn" type="button" id="bulkActionsBtn" data-bs-toggle="dropdown" aria-expanded="false" disabled><i class="bi bi-ui-checks"></i>Bulk Actions<i class="bi bi-chevron-down small"></i></button>
+                <ul class="dropdown-menu dropdown-menu-end ad-dropdown" aria-labelledby="bulkActionsBtn">
+                    <li><h3 class="dropdown-header" id="bulkHeader">0 selected</h3></li>
+                    <li><button class="dropdown-item" type="button" data-bulk="activate"><i class="bi bi-play-circle text-success"></i>Activate Selected</button></li>
+                    <li><button class="dropdown-item" type="button" data-bulk="deactivate"><i class="bi bi-pause-circle text-warning"></i>Deactivate Selected</button></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><button class="dropdown-item text-danger-soft" type="button" data-bulk="delete"><i class="bi bi-trash3"></i>Delete Selected</button></li>
+                </ul>
+            </div>
+        </form>
+        <!-- GenreTableToolbarComponent END -->
+        <!-- GenreTableComponent START -->
+        <!-- GenreTableComponent START -->
+        <div class="table-wrap" id="genreTableWrap">
+            <table class="ad-table" id="genreTable" aria-describedby="tableInfo">
+                <thead>
+                    <tr>
+                        <th class="col-check" scope="col"><input class="form-check-input ad-check" type="checkbox" id="selectAll" aria-label="Select all genres on this page"></th>
+                        <th class="col-id" scope="col">ID</th>
+                        <th scope="col">Genre</th>
+                        <th scope="col">Icon Class</th>
+                        <th class="col-num" scope="col">Movies</th>
+                        <th class="col-status" scope="col">Status</th>
+                        <th class="col-actions" scope="col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="genreStaticTableBody">
+
+                    <!-- Satır 1: Action -->
+                    <tr data-genre-id="1">
+                        <td class="col-check"><input class="form-check-input ad-check" type="checkbox" aria-label="Select Action"></td>
+                        <td class="col-id"><span class="id-chip">#1</span></td>
+                        <td>
+                            <div class="genre-cell">
+                                <span class="genre-icon"><i class="bi bi-lightning-charge"></i></span>
+                                <div>
+                                    <span class="genre-cell__title">Action</span>
+                                    <span class="genre-cell__meta">Visible on website</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td><code class="icon-code">bi bi-lightning-charge</code></td>
+                        <td class="col-num">
+                            <span class="count-cell">
+                                <span class="count-cell__bar" aria-hidden="true"><span style="width: 100%"></span></span>
+                                <span class="count-cell__value">128</span>
+                            </span>
+                        </td>
+                        <td class="col-status"><span class="status-badge status-badge--active">Active</span></td>
+                        <td class="col-actions">
+                            <div class="row-actions">
+                                <button class="row-action row-action--edit" type="button" title="Edit genre" aria-label="Edit Action"><i class="bi bi-pencil-square"></i></button>
+                                <button class="row-action row-action--toggle" type="button" title="Deactivate" aria-label="Deactivate Action"><i class="bi bi-pause-circle"></i></button>
+                                <button class="row-action row-action--delete" type="button" title="Delete genre" aria-label="Delete Action"><i class="bi bi-trash3"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Satır 2: Drama -->
+                    <tr data-genre-id="7">
+                        <td class="col-check"><input class="form-check-input ad-check" type="checkbox" aria-label="Select Drama"></td>
+                        <td class="col-id"><span class="id-chip">#7</span></td>
+                        <td>
+                            <div class="genre-cell">
+                                <span class="genre-icon"><i class="bi bi-mask"></i></span>
+                                <div>
+                                    <span class="genre-cell__title">Drama</span>
+                                    <span class="genre-cell__meta">Visible on website</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td><code class="icon-code">bi bi-mask</code></td>
+                        <td class="col-num">
+                            <span class="count-cell">
+                                <span class="count-cell__bar" aria-hidden="true"><span style="width: 97%"></span></span>
+                                <span class="count-cell__value">124</span>
+                            </span>
+                        </td>
+                        <td class="col-status"><span class="status-badge status-badge--active">Active</span></td>
+                        <td class="col-actions">
+                            <div class="row-actions">
+                                <button class="row-action row-action--edit" type="button" title="Edit genre" aria-label="Edit Drama"><i class="bi bi-pencil-square"></i></button>
+                                <button class="row-action row-action--toggle" type="button" title="Deactivate" aria-label="Deactivate Drama"><i class="bi bi-pause-circle"></i></button>
+                                <button class="row-action row-action--delete" type="button" title="Delete genre" aria-label="Delete Drama"><i class="bi bi-trash3"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Satır 3: Western (pasif) -->
+                    <tr data-genre-id="16" class="is-inactive">
+                        <td class="col-check"><input class="form-check-input ad-check" type="checkbox" aria-label="Select Western"></td>
+                        <td class="col-id"><span class="id-chip">#16</span></td>
+                        <td>
+                            <div class="genre-cell">
+                                <span class="genre-icon"><i class="bi bi-sun"></i></span>
+                                <div>
+                                    <span class="genre-cell__title">Western</span>
+                                    <span class="genre-cell__meta">Hidden from website</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td><code class="icon-code">bi bi-sun</code></td>
+                        <td class="col-num">
+                            <span class="count-cell">
+                                <span class="count-cell__bar" aria-hidden="true"><span style="width: 15%"></span></span>
+                                <span class="count-cell__value">19</span>
+                            </span>
+                        </td>
+                        <td class="col-status"><span class="status-badge status-badge--inactive">Inactive</span></td>
+                        <td class="col-actions">
+                            <div class="row-actions">
+                                <button class="row-action row-action--edit" type="button" title="Edit genre" aria-label="Edit Western"><i class="bi bi-pencil-square"></i></button>
+                                <button class="row-action row-action--toggle is-inactive-action" type="button" title="Activate" aria-label="Activate Western"><i class="bi bi-play-circle"></i></button>
+                                <button class="row-action row-action--delete" type="button" title="Delete genre" aria-label="Delete Western"><i class="bi bi-trash3"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+        <!-- GenreTableComponent END -->
+        <!-- GenrePaginationComponent START -->
+        <div class="table-footer">
+            <p class="table-info" id="tableInfo">Showing <strong>1</strong> to <strong>3</strong> of <strong>3</strong> genres</p>
+            <nav aria-label="Genre table pages">
+                <ul class="ad-pagination">
+                    <li><button class="page-btn" type="button" disabled aria-label="Previous page"><i class="bi bi-chevron-left"></i><span class="label">Previous</span></button></li>
+                    <li><button class="page-btn" type="button" aria-current="page">1</button></li>
+                    <li><button class="page-btn" type="button" disabled aria-label="Next page"><span class="label">Next</span><i class="bi bi-chevron-right"></i></button></li>
+                </ul>
+            </nav>
+        </div>
+        <!-- GenrePaginationComponent END -->
+        <!-- GenreTableComponent END -->
+        <!-- GenrePaginationComponent START -->
+        <!-- GenrePaginationComponent END -->
+    </section>
+</main>
